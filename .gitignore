@@ -5,7 +5,8 @@ node_modules/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
-apps/server/data/backups/
+apps/server/data/backups/*
+!apps/server/data/backups/.gitkeep
 
 # Entorno
 .env
