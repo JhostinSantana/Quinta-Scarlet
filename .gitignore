@@ -1,0 +1,16 @@
+node_modules/
+**/node_modules/
+
+# SQLite (archivos temporales / WAL)
+*.sqlite-shm
+*.sqlite-wal
+
+# Entorno
+.env
+.env.*
+!.env.example
+
+# Logs y caché
+*.log
+npm-debug.log*
+.DS_Store

@@ -1,0 +1,8 @@
+# =============================================================================
+# COPIA ESTAS 4 LINEAS a apps\server\.env (crea el archivo si no existe)
+# =============================================================================
+
+GITHUB_TUNNEL_GIST_ID=f2ce64f6b6c35caafac2dfbc99c45677
+GITHUB_TUNNEL_GIST_TOKEN=PEGA_AQUI_TU_TOKEN
+TUNNEL_REGISTRY_PUBLIC_URL=https://gist.githubusercontent.com/JhostinSantana/f2ce64f6c35caafac2dfbc99c45677/raw/quinta-scarlet-tunnel-urls.json
+QUINTA_SCARLET_AUTO_START_TUNNEL=0
