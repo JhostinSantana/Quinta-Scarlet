@@ -820,7 +820,7 @@ export default function App(): React.JSX.Element {
             </View>
             <View style={[styles.statusPill, !socketConnected && styles.statusPillOffline]}>
               {loading ? (
-                <ActivityIndicator size="small" color="#7c2d12" />
+                <ActivityIndicator size="small" color="#0a4a50" />
               ) : (
                 <Text style={[styles.statusText, !socketConnected && styles.statusTextOffline]}>
                   {!socketConnected ? '● Desconectado · ' : '● En línea · '}
@@ -1254,20 +1254,20 @@ const StatCard = memo(function StatCard({
 });
 
 const stylesVars = {
-  header: '#8b421d',
+  header: '#0e6e74',
 };
 
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f7efe6',
+    backgroundColor: '#f3fafb',
   },
   container: {
     flex: 1,
-    backgroundColor: '#f7efe6',
+    backgroundColor: '#f3fafb',
   },
   header: {
-    backgroundColor: '#8b421d',
+    backgroundColor: '#0e6e74',
     paddingHorizontal: 16,
     paddingVertical: 14,
     flexDirection: 'row',
@@ -1324,7 +1324,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   headerButtonText: {
-    color: '#2f2016',
+    color: '#14282c',
     fontWeight: '900',
   },
   headerButtonReconnect: {
@@ -1350,20 +1350,20 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   statTitle: {
-    color: 'rgba(47,32,22,0.65)',
+    color: 'rgba(20,40,44,0.65)',
     fontSize: 11,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
   },
   statValue: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 24,
     fontWeight: '900',
     marginTop: 6,
   },
   statDescription: {
-    color: '#5b4635',
+    color: '#5a757a',
     fontSize: 11,
     fontWeight: '600',
     paddingHorizontal: 14,
@@ -1387,14 +1387,14 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   sectionKicker: {
-    color: '#9a571f',
+    color: '#1a8a92',
     fontSize: 11,
     fontWeight: '900',
     textTransform: 'uppercase',
     letterSpacing: 1.4,
   },
   sectionTitle: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 15,
     fontWeight: '800',
     marginTop: 4,
@@ -1413,7 +1413,7 @@ const styles = StyleSheet.create({
     borderColor: '#fca5a5',
   },
   statusText: {
-    color: '#4b341f',
+    color: '#14282c',
     fontWeight: '700',
     fontSize: 12,
   },
@@ -1522,12 +1522,12 @@ const styles = StyleSheet.create({
     borderTopColor: 'rgba(251, 146, 60, 0.35)',
   },
   editAlertItemName: {
-    color: '#7c2d12',
+    color: '#0a4a50',
     fontSize: 14,
     fontWeight: '900',
   },
   editAlertItemChange: {
-    color: '#b45309',
+    color: '#c9892a',
     fontSize: 12,
     fontWeight: '700',
     marginTop: 2,
@@ -1558,7 +1558,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   customer: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 18,
     fontWeight: '900',
   },
@@ -1581,7 +1581,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 10,
     alignItems: 'flex-start',
-    backgroundColor: '#fff8ef',
+    backgroundColor: '#eef9fa',
     borderRadius: 18,
     padding: 12,
     borderWidth: 1,
@@ -1652,7 +1652,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
   },
   itemName: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 16,
     fontWeight: '900',
     marginTop: 2,
@@ -1664,7 +1664,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#fff7ed',
     borderWidth: 1,
-    borderColor: '#f4c38d',
+    borderColor: '#7ecfd4',
     gap: 2,
   },
   plateNoteCardMuted: {
@@ -1682,7 +1682,7 @@ const styles = StyleSheet.create({
     color: '#6b7280',
   },
   plateNoteText: {
-    color: '#7c2d12',
+    color: '#0a4a50',
     fontSize: 13,
     fontWeight: '700',
     lineHeight: 18,
@@ -1704,7 +1704,7 @@ const styles = StyleSheet.create({
   },
   commentPreviewCard: {
     backgroundColor: '#fff7ed',
-    borderColor: '#f4c38d',
+    borderColor: '#7ecfd4',
     borderWidth: 1,
     borderRadius: 14,
     padding: 12,
@@ -1724,7 +1724,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   commentPreviewMeta: {
-    color: '#8b5e3c',
+    color: '#5a757a',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -1769,7 +1769,7 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   emptyTitle: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 22,
     fontWeight: '900',
   },
@@ -1794,7 +1794,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 22,
     fontWeight: '900',
-    color: '#2f2016',
+    color: '#14282c',
   },
   modalDescription: {
     color: '#5f5146',
@@ -1807,8 +1807,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    color: '#2f2016',
-    backgroundColor: '#fffaf4',
+    color: '#14282c',
+    backgroundColor: '#ffffff',
   },
   modalActions: {
     flexDirection: 'row',
@@ -1880,7 +1880,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     borderColor: '#ebdfd1',
-    backgroundColor: '#fffaf4',
+    backgroundColor: '#ffffff',
   },
   detailQty: {
     width: 50,
@@ -1904,7 +1904,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   commentsTitle: {
-    color: '#8b421d',
+    color: '#0e6e74',
     fontSize: 16,
     fontWeight: '900',
   },
@@ -1918,7 +1918,7 @@ const styles = StyleSheet.create({
   },
   commentHistoryItem: {
     backgroundColor: '#fff7ed',
-    borderColor: '#f4c38d',
+    borderColor: '#7ecfd4',
     borderWidth: 1,
     borderRadius: 14,
     padding: 12,
@@ -1931,7 +1931,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   commentHistoryMeta: {
-    color: '#8b5e3c',
+    color: '#5a757a',
     fontSize: 11,
     fontWeight: '600',
   },
@@ -1983,7 +1983,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   statValueMobile: {
-    color: '#2f2016',
+    color: '#14282c',
     fontSize: 22,
     fontWeight: '900',
     lineHeight: 24,

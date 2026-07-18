@@ -3392,7 +3392,7 @@ function App() {
         <>
           <header className="public-header">
             <div>
-              <p className="eyebrow">Quinta Scarlet · panel del dueño</p>
+              <p className="eyebrow">Quinta Scarlet · recepción y restaurant</p>
               <h1 className="public-title">{publicHeaderTitle}</h1>
               <p className="public-lead">
                 {publicDashboardMode === "multi"

@@ -696,9 +696,9 @@ export default function App() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.container}>
         <View style={styles.hero}>
-          <Text style={styles.heroEyebrow}>Panel movil de meseros</Text>
+          <Text style={styles.heroEyebrow}>Quinta Scarlet · meseros</Text>
           <Text style={styles.heroTitle}>{restaurantName}</Text>
-          <Text style={styles.heroSubtitle}>Toma pedidos sin precios y los envia en tiempo real a la caja.</Text>
+          <Text style={styles.heroSubtitle}>Recepción y restaurant · toma pedidos sin precios y envíalos en tiempo real a la caja.</Text>
         </View>
 
         <View style={styles.formCard}>
@@ -717,7 +717,7 @@ export default function App() {
                 value={waiterDraft}
                 onChangeText={setWaiterDraft}
                 placeholder="Nombre del mesero"
-                placeholderTextColor="#8c7d6f"
+                placeholderTextColor="#7a9498"
                 style={styles.input}
               />
               <Pressable style={styles.primaryButton} onPress={saveWaiterProfile} disabled={submitting}>
@@ -732,7 +732,7 @@ export default function App() {
                 value={waiterDraft}
                 onChangeText={setWaiterDraft}
                 placeholder="Nuevo nombre del mesero"
-                placeholderTextColor="#8c7d6f"
+                placeholderTextColor="#7a9498"
                 style={styles.input}
               />
               <View style={styles.waiterSettingsActions}>
@@ -764,7 +764,7 @@ export default function App() {
                   value={apiDraft}
                   onChangeText={setApiDraft}
                   placeholder="http://192.168.100.15:4000"
-                  placeholderTextColor="#8c7d6f"
+                  placeholderTextColor="#7a9498"
                   autoCapitalize="none"
                   autoCorrect={false}
                   style={styles.input}
@@ -854,7 +854,7 @@ export default function App() {
             value={clientName}
             onChangeText={setClientName}
             placeholder="Nombre del cliente"
-            placeholderTextColor="#8c7d6f"
+            placeholderTextColor="#7a9498"
             style={styles.input}
           />
           <Text style={styles.sectionTitle}>Tipo de pedido</Text>
@@ -882,7 +882,7 @@ export default function App() {
                 value={tableNumber}
                 editable={false}
                 placeholder="Selecciona mesa"
-                placeholderTextColor="#8c7d6f"
+                placeholderTextColor="#7a9498"
                 style={styles.input}
               />
               <View style={styles.tableGrid}>
@@ -925,7 +925,7 @@ export default function App() {
               value={commentDraft}
               onChangeText={setCommentDraft}
               placeholder="Ej: sin cebolla, salsa aparte, bien asado"
-              placeholderTextColor="#8c7d6f"
+              placeholderTextColor="#7a9498"
               multiline
               numberOfLines={4}
               textAlignVertical="top"
@@ -996,11 +996,11 @@ export default function App() {
           value={menuQuery}
           onChangeText={setMenuQuery}
           placeholder="Buscar plato..."
-          placeholderTextColor="#8c7d6f"
+          placeholderTextColor="#7a9498"
           style={styles.searchInput}
         />
 
-        {loading || connecting ? <ActivityIndicator color="#1f8f73" /> : null}
+        {loading || connecting ? <ActivityIndicator color="#1fb5bc" /> : null}
 
         {filteredMenuSections.map((section) => {
           const isSearching = (menuQuery || '').trim().length > 0;
@@ -1049,7 +1049,7 @@ export default function App() {
                         value={itemNotes[item.id] ?? ''}
                         onChangeText={(text) => setItemNote(item.id, text)}
                         placeholder="Ej: sin cebolla, término medio..."
-                        placeholderTextColor="#9a8b7d"
+                        placeholderTextColor="#7a9498"
                         style={styles.itemNoteInput}
                         multiline
                         maxLength={240}
@@ -1098,48 +1098,50 @@ export default function App() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#f5efe8'
+    backgroundColor: '#f3fafb'
   },
   container: {
     padding: 16,
     gap: 14
   },
   hero: {
-    backgroundColor: '#2f2319',
+    backgroundColor: '#0e6e74',
     borderRadius: 24,
-    padding: 18
+    padding: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(201, 162, 74, 0.35)'
   },
   heroEyebrow: {
-    color: '#f8d9b8',
+    color: '#9fd0d4',
     textTransform: 'uppercase',
     letterSpacing: 1.2,
     fontSize: 12,
     marginBottom: 8
   },
   heroTitle: {
-    color: '#fff7ef',
+    color: '#ffffff',
     fontSize: 30,
     fontWeight: '800'
   },
   heroSubtitle: {
     marginTop: 8,
-    color: '#f1ddcc',
+    color: '#d4f0f2',
     lineHeight: 20
   },
   formCard: {
-    backgroundColor: '#fffaf4',
+    backgroundColor: '#ffffff',
     borderRadius: 20,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#e8d8c6',
+    borderColor: '#c5e4e6',
     gap: 10
   },
   permissionCard: {
-    backgroundColor: '#fff3e6',
+    backgroundColor: '#e8f7f8',
     borderRadius: 20,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#f0caa5',
+    borderColor: '#7ecfd4',
     gap: 10
   },
   permissionActions: {
@@ -1148,32 +1150,32 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#241c16'
+    color: '#14282c'
   },
   input: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#dcc8b3',
+    borderColor: '#b2d9dc',
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: '#241c16'
+    color: '#14282c'
   },
   searchInput: {
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#dcc8b3',
+    borderColor: '#b2d9dc',
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontSize: 14,
-    color: '#241c16',
+    color: '#14282c',
     marginTop: 8,
     marginBottom: 6
   },
   serverBadge: {
-    color: '#6f5e4d',
+    color: '#5a757a',
     fontSize: 12,
     fontWeight: '700'
   },
@@ -1202,7 +1204,7 @@ const styles = StyleSheet.create({
     fontWeight: '800'
   },
   waiterChangeButton: {
-    backgroundColor: '#2f2319',
+    backgroundColor: '#0e6e74',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8
@@ -1216,13 +1218,13 @@ const styles = StyleSheet.create({
     marginTop: 10,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#e6d6c4',
-    backgroundColor: '#fffdf9',
+    borderColor: '#c5e4e6',
+    backgroundColor: '#ffffff',
     padding: 12,
     gap: 10
   },
   waiterSettingsTitle: {
-    color: '#2c221c',
+    color: '#14282c',
     fontWeight: '800',
     fontSize: 14
   },
@@ -1232,27 +1234,27 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap'
   },
   secondaryButton: {
-    backgroundColor: '#f2e7db',
+    backgroundColor: '#d4f0f2',
     borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 18,
     alignItems: 'center'
   },
   secondaryButtonText: {
-    color: '#2f2319',
+    color: '#0e6e74',
     fontSize: 16,
     fontWeight: '800'
   },
   waiterHint: {
-    color: '#6f5e4d',
+    color: '#5a757a',
     fontWeight: '700',
     paddingVertical: 2
   },
   editBanner: {
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#f3c89e',
-    backgroundColor: '#fff2e5',
+    borderColor: '#7ecfd4',
+    backgroundColor: '#e8f7f8',
     padding: 10,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -1260,12 +1262,12 @@ const styles = StyleSheet.create({
     gap: 10
   },
   editBannerText: {
-    color: '#8b4d1d',
+    color: '#0e6e74',
     fontWeight: '800',
     flex: 1
   },
   cancelEditButton: {
-    backgroundColor: '#2f2319',
+    backgroundColor: '#0e6e74',
     borderRadius: 10,
     paddingHorizontal: 10,
     paddingVertical: 8
@@ -1320,12 +1322,12 @@ const styles = StyleSheet.create({
   },
   toggleIcon: {
     fontSize: 14,
-    color: '#2f2319',
+    color: '#0e6e74',
     fontWeight: '800',
     paddingHorizontal: 4
   },
   refreshOrdersText: {
-    color: '#1f8f73',
+    color: '#1fb5bc',
     fontWeight: '800'
   },
   openOrdersGrid: {
@@ -1335,7 +1337,7 @@ const styles = StyleSheet.create({
   },
   openOrderCard: {
     borderWidth: 1,
-    borderColor: '#dcc8b3',
+    borderColor: '#b2d9dc',
     borderRadius: 12,
     padding: 10,
     backgroundColor: '#fff',
@@ -1347,24 +1349,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: '#fff0e0',
-    color: '#9a4f00',
+    backgroundColor: '#e8f7f8',
+    color: '#0e6e74',
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
     letterSpacing: 0.6
   },
   openOrderCardActive: {
-    borderColor: '#f08a24',
-    backgroundColor: '#fff3e6'
+    borderColor: '#1fb5bc',
+    backgroundColor: '#e8f7f8'
   },
   openOrderTitle: {
-    color: '#231a15',
+    color: '#14282c',
     fontWeight: '800'
   },
   openOrderMeta: {
     marginTop: 2,
-    color: '#6f5e4d',
+    color: '#5a757a',
     fontSize: 12,
     fontWeight: '700'
   },
@@ -1379,10 +1381,10 @@ const styles = StyleSheet.create({
     gap: 8
   },
   commentCard: {
-    backgroundColor: '#fff7ef',
+    backgroundColor: '#e8f7f8',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#ecd8c3',
+    borderColor: '#c5e4e6',
     padding: 12,
     gap: 10
   },
@@ -1390,11 +1392,11 @@ const styles = StyleSheet.create({
     minHeight: 96,
     backgroundColor: '#fff',
     borderWidth: 1,
-    borderColor: '#e4d2bf',
+    borderColor: '#c5e4e6',
     borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    color: '#2f2319'
+    color: '#0e6e74'
   },
   commentHistory: {
     gap: 8
@@ -1402,7 +1404,7 @@ const styles = StyleSheet.create({
   commentHistoryTitle: {
     fontSize: 12,
     fontWeight: '700',
-    color: '#7a5f49',
+    color: '#5a757a',
     textTransform: 'uppercase',
     letterSpacing: 0.8
   },
@@ -1410,32 +1412,32 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#eddcca',
+    borderColor: '#c5e4e6',
     padding: 10,
     gap: 4
   },
   commentHistoryText: {
-    color: '#2f2319',
+    color: '#0e6e74',
     lineHeight: 19
   },
   commentHistoryMeta: {
-    color: '#7b6857',
+    color: '#5a757a',
     fontSize: 12
   },
   tableChip: {
     borderWidth: 1,
-    borderColor: '#dcc8b3',
+    borderColor: '#b2d9dc',
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 8,
     backgroundColor: '#fff'
   },
   tableChipActive: {
-    backgroundColor: '#2f2319',
-    borderColor: '#2f2319'
+    backgroundColor: '#0e6e74',
+    borderColor: '#0e6e74'
   },
   tableChipText: {
-    color: '#2f2319',
+    color: '#0e6e74',
     fontWeight: '700',
     fontSize: 12
   },
@@ -1443,7 +1445,7 @@ const styles = StyleSheet.create({
     color: '#fff'
   },
   counter: {
-    color: '#1f8f73',
+    color: '#1fb5bc',
     fontWeight: '800'
   },
   sectionCard: {
@@ -1451,7 +1453,7 @@ const styles = StyleSheet.create({
     marginBottom: 6
   },
   sectionCategory: {
-    color: '#8f6d45',
+    color: '#5a757a',
     textTransform: 'uppercase',
     letterSpacing: 0.8,
     fontSize: 12,
@@ -1463,17 +1465,17 @@ const styles = StyleSheet.create({
     alignItems: 'center'
   },
   sectionToggleText: {
-    color: '#8f6d45',
+    color: '#5a757a',
     fontWeight: '800',
     fontSize: 18
   },
   menuCard: {
-    backgroundColor: '#fffdf9',
+    backgroundColor: '#ffffff',
     borderRadius: 18,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#eadaca'
+    borderColor: '#c5e4e6'
   },
   menuCardEdited: {
     borderColor: '#d46a6a',
@@ -1493,10 +1495,10 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     fontWeight: '700',
-    color: '#231a15'
+    color: '#14282c'
   },
   price: {
-    color: '#1f8f73',
+    color: '#1fb5bc',
     fontWeight: '800',
     fontSize: 14
   },
@@ -1513,7 +1515,7 @@ const styles = StyleSheet.create({
     gap: 6
   },
   itemNoteLabel: {
-    color: '#8b5e3c',
+    color: '#5a757a',
     fontSize: 11,
     fontWeight: '800',
     textTransform: 'uppercase',
@@ -1521,10 +1523,10 @@ const styles = StyleSheet.create({
   },
   itemNoteInput: {
     borderWidth: 1,
-    borderColor: '#e2d4c3',
+    borderColor: '#c5e4e6',
     borderRadius: 12,
-    backgroundColor: '#fffaf4',
-    color: '#2f2319',
+    backgroundColor: '#ffffff',
+    color: '#0e6e74',
     paddingHorizontal: 12,
     paddingVertical: 10,
     minHeight: 44,
@@ -1532,7 +1534,7 @@ const styles = StyleSheet.create({
     fontWeight: '600'
   },
   weightedPrice: {
-    color: '#8b5a2b',
+    color: '#5a757a',
     fontWeight: '800',
     fontSize: 12,
     textAlign: 'right'
@@ -1547,7 +1549,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: '#1f8f73',
+    backgroundColor: '#1fb5bc',
     alignItems: 'center',
     justifyContent: 'center'
   },
@@ -1561,22 +1563,22 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 18,
     fontWeight: '800',
-    color: '#231a15'
+    color: '#14282c'
   },
   quantityValueEdited: {
     color: '#b42318'
   },
   actionCard: {
-    backgroundColor: '#fffaf4',
+    backgroundColor: '#ffffff',
     borderWidth: 1,
-    borderColor: '#e8d8c6',
+    borderColor: '#c5e4e6',
     borderRadius: 20,
     padding: 14,
     marginTop: 6,
     gap: 12
   },
   actionLabel: {
-    color: '#8b7a68',
+    color: '#5a757a',
     fontSize: 12,
     textTransform: 'uppercase',
     letterSpacing: 0.8,
@@ -1585,10 +1587,10 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#2c221c'
+    color: '#14282c'
   },
   primaryButton: {
-    backgroundColor: '#f08a24',
+    backgroundColor: '#1fb5bc',
     borderRadius: 16,
     paddingVertical: 14,
     alignItems: 'center'
