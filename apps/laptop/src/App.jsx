@@ -11,12 +11,17 @@ import {
     CONTAINER_EXPENSE_AMOUNT,
     CONTAINER_EXPENSE_DESCRIPTION,
     createContainerExpense,
+    createEntradaExpense,
+    ENTRADA_EXPENSE_AMOUNT,
+    ENTRADA_EXPENSE_DESCRIPTION,
     formatOrderLocation,
     getServiceTypeLabel,
     inferServiceTypeFromTable,
     isContainerExpense,
+    isEntradaExpense,
     isPickupServiceType,
     normalizeContainerQuantity,
+    normalizeEntradaQuantity,
     normalizeServiceType,
 } from "../../server/src/utils.js";
 import {
@@ -482,12 +487,30 @@ function getContainerExpenseTotal(quantity) {
   return Math.round((normalizeContainerQuantity(quantity) * CONTAINER_EXPENSE_AMOUNT + Number.EPSILON) * 100) / 100;
 }
 
+function getEntradaExpenseQuantity(expenses) {
+  return expenses.reduce((acc, expense) => {
+    if (!isEntradaExpense(expense)) return acc;
+    return acc + normalizeEntradaQuantity(expense?.quantity);
+  }, 0);
+}
+
+function getEntradaExpenseTotal(quantity) {
+  return Math.round((normalizeEntradaQuantity(quantity) * ENTRADA_EXPENSE_AMOUNT + Number.EPSILON) * 100) / 100;
+}
+
 function getExpenseLabel(expense) {
   if (isContainerExpense(expense)) {
     const quantity = normalizeContainerQuantity(expense?.quantity);
     return quantity > 1
       ? `${CONTAINER_EXPENSE_DESCRIPTION} x ${quantity}`
       : CONTAINER_EXPENSE_DESCRIPTION;
+  }
+
+  if (isEntradaExpense(expense)) {
+    const quantity = normalizeEntradaQuantity(expense?.quantity);
+    return quantity > 1
+      ? `${ENTRADA_EXPENSE_DESCRIPTION} x ${quantity}`
+      : ENTRADA_EXPENSE_DESCRIPTION;
   }
 
   return `${expense?.description ?? ""}`.trim();
@@ -1067,7 +1090,7 @@ function buildCashCloseFromOrders(orders, date, openingCash = 0) {
 
 function App() {
   const [activeView, setActiveView] = useState("cash");
-  const [restaurantName, setRestaurantName] = useState("Quinta Scarlet");
+  const [restaurantName, setRestaurantName] = useState("Quinta Scarleth");
   const [pendingOrders, setPendingOrders] = useState([]);
   const [paidOrders, setPaidOrders] = useState([]);
   const [waiters, setWaiters] = useState([]);
@@ -2458,6 +2481,8 @@ function App() {
   function openExpenseModal(order, options = {}) {
     const currentExpenses = getOrderExpenses(order);
     const containerQuantity = getContainerExpenseQuantity(currentExpenses);
+    const entradaQuantity = getEntradaExpenseQuantity(currentExpenses);
+
     const containerExpense = containerQuantity > 0 || options.includeContainer
       ? {
           description: CONTAINER_EXPENSE_DESCRIPTION,
@@ -2467,8 +2492,20 @@ function App() {
         }
       : null;
 
+    const entradaExpense =
+      entradaQuantity > 0 || options.includeEntrada
+        ? {
+            description: ENTRADA_EXPENSE_DESCRIPTION,
+            amount: `${getEntradaExpenseTotal(entradaQuantity)}`,
+            quantity: `${entradaQuantity}`,
+            kind: "entrada",
+          }
+        : null;
+
     const regularExpenses = currentExpenses
-      .filter((expense) => !isContainerExpense(expense))
+      .filter(
+        (expense) => !isContainerExpense(expense) && !isEntradaExpense(expense),
+      )
       .map((expense) => ({
         description: expense.description ?? "",
         amount: `${expense.amount ?? ""}`,
@@ -2476,14 +2513,18 @@ function App() {
         kind: expense.kind ?? null,
       }));
 
+    const drafts = [
+      ...(entradaExpense ? [entradaExpense] : []),
+      ...regularExpenses,
+      ...(containerExpense ? [containerExpense] : []),
+    ];
+
     setExpenseModalOrder(order);
     setExpenseModalError("");
     setExpenseDrafts(
-      containerExpense
-        ? [...regularExpenses, containerExpense]
-        : regularExpenses.length > 0
-          ? regularExpenses
-          : [{ description: "", amount: "", quantity: "", kind: null }],
+      drafts.length > 0
+        ? drafts
+        : [{ description: "", amount: "", quantity: "", kind: null }],
     );
   }
 
@@ -2496,9 +2537,17 @@ function App() {
   function updateExpenseDraft(index, field, value) {
     setExpenseModalError("");
     setExpenseDrafts((current) =>
-      current.map((draft, draftIndex) =>
-        draftIndex === index ? { ...draft, [field]: value } : draft,
-      ),
+      current.map((draft, draftIndex) => {
+        if (draftIndex !== index) return draft;
+        const next = { ...draft, [field]: value };
+        if (draft.kind === "entrada" && field === "quantity") {
+          next.amount = `${getEntradaExpenseTotal(value)}`;
+        }
+        if (draft.kind === "container" && field === "quantity") {
+          next.amount = `${getContainerExpenseTotal(value)}`;
+        }
+        return next;
+      }),
     );
   }
 
@@ -2514,6 +2563,10 @@ function App() {
     openExpenseModal(order, { includeContainer: true });
   }
 
+  function openEntradaModal(order) {
+    openExpenseModal(order, { includeEntrada: true });
+  }
+
   function removeExpenseDraft(index) {
     setExpenseModalError("");
     setExpenseDrafts((current) =>
@@ -2524,35 +2577,44 @@ function App() {
   async function saveExpenseModal() {
     if (!expenseModalOrder) return;
 
-    const normalizedExpenses = expenseDrafts.map((draft) =>
-      draft.kind === "container"
-        ? createContainerExpense(draft.quantity)
-        : {
-            description: `${draft.description ?? ""}`
-              .trim()
-              .replace(/\s+/g, " "),
-            amount: parseMoneyInput(draft.amount),
-            quantity: null,
-            kind: null,
-          },
-    );
+    const normalizedExpenses = expenseDrafts
+      .map((draft) => {
+        if (draft.kind === "container") {
+          return createContainerExpense(draft.quantity);
+        }
+        if (draft.kind === "entrada") {
+          return createEntradaExpense(draft.quantity);
+        }
+        return {
+          description: `${draft.description ?? ""}`
+            .trim()
+            .replace(/\s+/g, " "),
+          amount: parseMoneyInput(draft.amount),
+          quantity: null,
+          kind: null,
+        };
+      })
+      .filter(Boolean);
 
     const hasIncompleteExpense = normalizedExpenses.some(
       (expense) =>
         expense.kind !== "container" &&
+        expense.kind !== "entrada" &&
         ((expense.description && expense.amount <= 0) ||
           (!expense.description && expense.amount > 0)),
     );
 
-    const hasInvalidContainer = normalizedExpenses.some(
-      (_, index) => {
-        const draft = expenseDrafts[index];
-        if (draft?.kind !== "container") return false;
-        return Math.floor(Number(draft.quantity) || 0) <= 0;
-      },
-    );
+    const hasInvalidContainer = expenseDrafts.some((draft) => {
+      if (draft?.kind !== "container") return false;
+      return Math.floor(Number(draft.quantity) || 0) <= 0;
+    });
 
-    if (hasIncompleteExpense || hasInvalidContainer) {
+    const hasInvalidEntrada = expenseDrafts.some((draft) => {
+      if (draft?.kind !== "entrada") return false;
+      return Number.isNaN(Math.floor(Number(draft.quantity)));
+    });
+
+    if (hasIncompleteExpense || hasInvalidContainer || hasInvalidEntrada) {
       setExpenseModalError(
         "Completa la descripción y el valor de cada gasto antes de guardar.",
       );
@@ -2828,19 +2890,21 @@ function App() {
     }
   }
 
-  async function confirmBranchSiteOnServer() {
-    if (!isBranchSiteId(branchSiteDraft)) {
-      setNetworkStatus("Selecciona Portoviejo o Chone antes de guardar.");
-      return;
-    }
+  async function confirmBranchSiteOnServer(forcedSiteId) {
+    const nextDraft =
+      typeof forcedSiteId === "string" && isBranchSiteId(forcedSiteId)
+        ? forcedSiteId
+        : isBranchSiteId(branchSiteDraft)
+          ? branchSiteDraft
+          : "chone";
 
     try {
       const result = await getJson("/api/network-info/branch-site", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ branchSiteId: branchSiteDraft }),
+        body: JSON.stringify({ branchSiteId: nextDraft }),
       });
-      const nextSiteId = result.branchSiteId ?? branchSiteDraft;
+      const nextSiteId = result.branchSiteId ?? nextDraft;
       setBranchSiteId(nextSiteId);
       setBranchSiteDraft(nextSiteId);
       setBranchSiteConfigured(true);
@@ -2855,10 +2919,10 @@ function App() {
       }));
       await loadCashView({ silent: true });
       setNetworkStatus(
-        `Sede confirmada: ${PUBLIC_SITES.find((site) => site.id === nextSiteId)?.name ?? nextSiteId}. Menu activo: ${result.menuBranchLabel ?? nextSiteId}.`,
+        `Menú Quinta Scarleth activado (${result.menuBranchLabel ?? "Quinta Scarleth"}).`,
       );
     } catch (error) {
-      setNetworkStatus(`No se pudo guardar la sede: ${error.message}`);
+      setNetworkStatus(`No se pudo activar el menú: ${error.message}`);
     }
   }
 
@@ -3392,7 +3456,7 @@ function App() {
         <>
           <header className="public-header">
             <div>
-              <p className="eyebrow">Quinta Scarlet · recepción y restaurant</p>
+              <p className="eyebrow">Quinta Scarleth · recepción y restaurant</p>
               <h1 className="public-title">{publicHeaderTitle}</h1>
               <p className="public-lead">
                 {publicDashboardMode === "multi"
@@ -3782,6 +3846,12 @@ function App() {
                         onClick={() => openExpenseModal(order)}
                       >
                         Gastos adicionales
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => openEntradaModal(order)}
+                      >
+                        Entrada
                       </button>
                       <button
                         type="button"
@@ -4930,7 +5000,7 @@ function App() {
                   onChange={(event) =>
                     setRestaurantNameDraft(event.target.value)
                   }
-                  placeholder="Ej: Quinta Scarlet"
+                  placeholder="Ej: Quinta Scarleth"
                 />
                 <div className="actions" style={{ marginTop: 10 }}>
                   <button type="button" onClick={saveRestaurantName}>
@@ -4993,48 +5063,36 @@ function App() {
               </article>
 
               <article className="order-card">
-                <h4>Sede de esta laptop</h4>
+                <h4>Menú Quinta Scarleth</h4>
                 <p>
-                  Tu eliges en cual sede trabaja ESTE servidor. No se adivina:
-                  debes seleccionar y confirmar. Hazlo una vez por laptop
-                  (Portoviejo en una, Chone en la otra).
+                  Hay un solo menú para esta laptop (comida criolla, gourmet,
+                  mariscos, bebidas y descorche). Sin cortes por peso ni sedes
+                  múltiples.
                 </p>
-                <select
-                  value={branchSiteDraft}
-                  onChange={(event) => setBranchSiteDraft(event.target.value)}
-                >
-                  <option value="">Selecciona sede...</option>
-                  {PUBLIC_SITES.map((site) => (
-                    <option key={site.id} value={site.id}>
-                      {site.name}
-                    </option>
-                  ))}
-                </select>
-                <div className="actions" style={{ marginTop: 10 }}>
-                  <button type="button" onClick={confirmBranchSiteOnServer}>
-                    Confirmar sede de esta laptop
-                  </button>
-                </div>
-                {branchSiteConfigured ? (
-                  <>
-                    <p style={{ marginTop: 10, fontWeight: 700 }}>
-                      Sede activa en este servidor:{" "}
-                      {PUBLIC_SITES.find((site) => site.id === branchSiteId)?.name}
-                    </p>
-                    {networkInfo.menuBranchLabel ? (
-                      <p style={{ marginTop: 6 }}>
-                        Menu activo: <strong>{networkInfo.menuBranchLabel}</strong>
-                        {networkInfo.menuVersion ? (
-                          <span style={{ display: "block", fontSize: "0.9em", color: "#5c4a32" }}>
-                            {networkInfo.menuVersion}
-                          </span>
-                        ) : null}
-                      </p>
-                    ) : null}
-                  </>
+                {!branchSiteConfigured ? (
+                  <div className="actions" style={{ marginTop: 10 }}>
+                    <button
+                      type="button"
+                      onClick={() => confirmBranchSiteOnServer("chone")}
+                    >
+                      Activar menú en este servidor
+                    </button>
+                  </div>
                 ) : (
-                  <p style={{ marginTop: 10, color: "#b42318", fontWeight: 700 }}>
-                    Aun no has confirmado la sede de esta laptop.
+                  <p style={{ marginTop: 10, fontWeight: 700 }}>
+                    Menú activo:{" "}
+                    {networkInfo.menuBranchLabel || "Quinta Scarleth"}
+                    {networkInfo.menuVersion ? (
+                      <span
+                        style={{
+                          display: "block",
+                          fontSize: "0.9em",
+                          color: "#5a757a",
+                        }}
+                      >
+                        {networkInfo.menuVersion}
+                      </span>
+                    ) : null}
                   </p>
                 )}
               </article>
@@ -5877,7 +5935,9 @@ function App() {
                       <input
                         id={`expense-description-${index}`}
                         value={draft.description}
-                        disabled={draft.kind === "container"}
+                        disabled={
+                          draft.kind === "container" || draft.kind === "entrada"
+                        }
                         onChange={(event) =>
                           updateExpenseDraft(
                             index,
@@ -5888,7 +5948,9 @@ function App() {
                         placeholder={
                           draft.kind === "container"
                             ? CONTAINER_EXPENSE_DESCRIPTION
-                            : "Ej: cargo adicional"
+                            : draft.kind === "entrada"
+                              ? ENTRADA_EXPENSE_DESCRIPTION
+                              : "Ej: cargo adicional"
                         }
                       />
                     </div>
@@ -5898,7 +5960,9 @@ function App() {
                       <input
                         id={`expense-amount-${index}`}
                         value={draft.amount}
-                        disabled={draft.kind === "container"}
+                        disabled={
+                          draft.kind === "container" || draft.kind === "entrada"
+                        }
                         onChange={(event) =>
                           updateExpenseDraft(
                             index,
@@ -5909,12 +5973,14 @@ function App() {
                         placeholder={
                           draft.kind === "container"
                             ? `${CONTAINER_EXPENSE_AMOUNT}`
-                            : "Ej: 1.25"
+                            : draft.kind === "entrada"
+                              ? `${ENTRADA_EXPENSE_AMOUNT}`
+                              : "Ej: 1.25"
                         }
                       />
                     </div>
 
-                    {draft.kind === "container" ? (
+                    {draft.kind === "container" || draft.kind === "entrada" ? (
                       <div className="field-row">
                         <label htmlFor={`expense-quantity-${index}`}>
                           Cantidad
@@ -5922,9 +5988,12 @@ function App() {
                         <input
                           id={`expense-quantity-${index}`}
                           type="number"
-                          min="1"
+                          min={draft.kind === "entrada" ? "0" : "1"}
                           step="1"
-                          value={draft.quantity ?? "1"}
+                          value={
+                            draft.quantity ??
+                            (draft.kind === "entrada" ? "0" : "1")
+                          }
                           onChange={(event) =>
                             updateExpenseDraft(
                               index,
@@ -5937,8 +6006,21 @@ function App() {
                     ) : null}
 
                     {draft.kind === "container" ? (
-                      <p style={{ margin: "0 0 8px", color: "#8b4d1d" }}>
-                        Total: {formatCurrency(getContainerExpenseTotal(draft.quantity))}.
+                      <p style={{ margin: "0 0 8px", color: "#0e6e74" }}>
+                        Total:{" "}
+                        {formatCurrency(
+                          getContainerExpenseTotal(draft.quantity),
+                        )}
+                        .
+                      </p>
+                    ) : null}
+
+                    {draft.kind === "entrada" ? (
+                      <p style={{ margin: "0 0 8px", color: "#0e6e74" }}>
+                        ${ENTRADA_EXPENSE_AMOUNT.toFixed(2)} ×{" "}
+                        {normalizeEntradaQuantity(draft.quantity)} ={" "}
+                        {formatCurrency(getEntradaExpenseTotal(draft.quantity))}
+                        . Pon 0 si no hay entrada.
                       </p>
                     ) : null}
 

@@ -9,13 +9,15 @@ export {
     WEIGHT_FORMULAS
 } from "./pricing.js";
 
-export const DEFAULT_RESTAURANT_NAME = "Quinta Scarlet";
+export const DEFAULT_RESTAURANT_NAME = "Quinta Scarleth";
 export const BRANCH_SITE_IDS = ["portoviejo", "chone"];
-export const MENU_VERSION_CHONE = "2026-06-29-chone-reorden-cortes-asado-v1";
-export const MENU_VERSION_PORTOVIEJO = "2026-07-13-portoviejo-costillitas-6-v1";
+export const MENU_VERSION_CHONE = "2026-07-18-quinta-scarleth-menu-v1";
+export const MENU_VERSION_PORTOVIEJO = "2026-07-18-quinta-scarleth-menu-v1";
 export const DEFAULT_MENU_VERSION = MENU_VERSION_CHONE;
 export const CONTAINER_EXPENSE_DESCRIPTION = "Contenedor";
 export const CONTAINER_EXPENSE_AMOUNT = 0.25;
+export const ENTRADA_EXPENSE_DESCRIPTION = "Entrada";
+export const ENTRADA_EXPENSE_AMOUNT = 2;
 
 export function normalizeServiceType(value) {
   const raw = `${value ?? ""}`.trim().toLowerCase();
@@ -88,471 +90,90 @@ export function createContainerExpense(quantity = 1) {
   };
 }
 
+
+export function normalizeEntradaQuantity(quantity) {
+  const numericQuantity = Math.floor(Number(quantity) || 0);
+  return numericQuantity > 0 ? numericQuantity : 0;
+}
+
+export function createEntradaExpense(quantity = 0) {
+  const normalizedQuantity = normalizeEntradaQuantity(quantity);
+  if (normalizedQuantity <= 0) return null;
+  const now = new Date().toISOString();
+  return {
+    id: `entrada-${globalThis.crypto?.randomUUID?.() ?? Date.now()}`,
+    description: ENTRADA_EXPENSE_DESCRIPTION,
+    quantity: normalizedQuantity,
+    unitPrice: ENTRADA_EXPENSE_AMOUNT,
+    amount: roundMoney(normalizedQuantity * ENTRADA_EXPENSE_AMOUNT),
+    kind: "entrada",
+    createdAt: now,
+    updatedAt: now,
+  };
+}
 export const DEFAULT_MENU_CHONE = [
-  {
-    id: "fuerte-taco-taco",
-    name: "TACO TACO",
-    category: "PLATOS FUERTES",
-    price: 2.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "fuerte-costillitas",
-    name: "COSTILLITAS",
-    category: "PLATOS FUERTES",
-    price: 5.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "fuerte-come-solo",
-    name: "COME SOLO",
-    category: "PLATOS FUERTES",
-    price: 4.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "fuerte-come-bien",
-    name: "COME BIEN",
-    category: "PLATOS FUERTES",
-    price: 5.5,
-    pricingMode: "fixed",
-  },
+  { id: "criolla-asado-mixto", name: "ASADO MIXTO", category: "COMIDA CRIOLLA", price: 8, pricingMode: "fixed" },
+  { id: "criolla-costilla-ahumada", name: "COSTILLA AHUMADA", category: "COMIDA CRIOLLA", price: 10, pricingMode: "fixed" },
+  { id: "criolla-tonga-gallina", name: "TONGA DE GALLINA CRIOLLA", category: "COMIDA CRIOLLA", price: 6.5, pricingMode: "fixed" },
+  { id: "criolla-tonga-asado", name: "TONGA DE ASADO", category: "COMIDA CRIOLLA", price: 9, pricingMode: "fixed" },
+  { id: "criolla-chuleta", name: "CHULETA", category: "COMIDA CRIOLLA", price: 6.5, pricingMode: "fixed" },
+  { id: "criolla-seco-gallina", name: "SECO DE GALLINA CRIOLLA", category: "COMIDA CRIOLLA", price: 6, pricingMode: "fixed" },
+  { id: "criolla-caldo-gallina", name: "CALDO DE GALLINA CRIOLLA", category: "COMIDA CRIOLLA", price: 6, pricingMode: "fixed" },
+  { id: "criolla-fritada", name: "FRITADA", category: "COMIDA CRIOLLA", price: 4, pricingMode: "fixed" },
+  { id: "criolla-suero", name: "SUERO", category: "COMIDA CRIOLLA", price: 4.5, pricingMode: "fixed" },
+  { id: "criolla-bolon", name: "BOLON", category: "COMIDA CRIOLLA", price: 4, pricingMode: "fixed" },
+  { id: "criolla-porcion-morcilla", name: "PORCION MORCILLA", category: "COMIDA CRIOLLA", price: 3.5, pricingMode: "fixed" },
+  { id: "criolla-porcion-longaniza", name: "PORCION LONGANIZA", category: "COMIDA CRIOLLA", price: 4, pricingMode: "fixed" },
 
-  {
-    id: "corte-panceta-cerdo",
-    name: "PANCETA DE CERDO",
-    category: "CORTES DE ASADO",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-panceta",
-  },
-  {
-    id: "corte-filete-pechuga-pollo",
-    name: "FILETE DE PECHUGA DE POLLO",
-    category: "CORTES DE ASADO",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-pechuga-pollo",
-  },
-  {
-    id: "corte-medallones-bondiola",
-    name: "MEDALLONES DE BONDIOLA",
-    category: "CORTES DE ASADO",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-chuleta-cerdo",
-    name: "CHULETA DE CERDO",
-    category: "CORTES DE ASADO",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-mix-parrillero-uno",
-    name: "MIX PARRILLERO UNO",
-    category: "CORTES DE ASADO",
-    price: 10.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "corte-mix-parrillero-dos",
-    name: "MIX PARRILLERO DOS",
-    category: "CORTES DE ASADO",
-    price: 16.0,
-    pricingMode: "fixed",
-  },
+  { id: "gourmet-pollo-criollo", name: "POLLO CRIOLLO HORNEADO, ARROZ DE CHOCLO Y JAMON, ENSALADA RUSA", category: "COMIDA GOURMET", price: 10, pricingMode: "fixed" },
 
-  {
-    id: "corte-lomo-fino",
-    name: "LOMO FINO",
-    category: "CORTES AHUMADOS",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-costillas-san-luis",
-    name: "COSTILLAS SAN LUIS",
-    category: "CORTES AHUMADOS",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-costillas-baby-back",
-    name: "COSTILLAS BABY BACK",
-    category: "CORTES AHUMADOS",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-matambre-cerdo",
-    name: "MATAMBRE",
-    category: "CORTES AHUMADOS",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-ahumado",
-  },
-  {
-    id: "corte-t-bone-steak",
-    name: "T BONE STEAK",
-    category: "CORTES - RES ASADA",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-t-bone",
-  },
-  {
-    id: "corte-ribeye",
-    name: "RIBEYE",
-    category: "CORTES - RES ASADA",
-    price: 0,
-    pricingMode: "weight",
-    weightFormula: "corte-t-bone",
-  },
+  { id: "mariscos-camaron-apanado", name: "CAMARON APANADO", category: "MARISCOS", price: 8, pricingMode: "fixed" },
+  { id: "mariscos-chame-frito", name: "CHAME FRITO", category: "MARISCOS", price: 8, pricingMode: "fixed" },
 
-  {
-    id: "picaditas-probar",
-    name: "PARA PROBAR",
-    category: "PICADITAS CERDO",
-    price: 2.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "picaditas-picar",
-    name: "PARA PICAR",
-    category: "PICADITAS CERDO",
-    price: 3.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "picaditas-gozar",
-    name: "PARA GOZAR",
-    category: "PICADITAS CERDO",
-    price: 5.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "picaditas-familiar",
-    name: "FAMILIAR",
-    category: "PICADITAS CERDO",
-    price: 10.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "picaditas-fritas",
-    name: "FRITAS",
-    category: "PICADITAS CERDO",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "picaditas-patacones",
-    name: "PATACONES",
-    category: "PICADITAS CERDO",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "fuerte-bestia",
-    name: "PICADITA ESPECIAL LA BESTIA",
-    category: "PICADITAS CERDO",
-    price: 22.0,
-    pricingMode: "fixed",
-  },
+  { id: "bebida-pilsener-negra", name: "PILSENER NEGRA", category: "BEBIDAS", price: 2.25, pricingMode: "fixed" },
+  { id: "bebida-pilsener-light", name: "PILSENER LIGHT", category: "BEBIDAS", price: 2, pricingMode: "fixed" },
+  { id: "bebida-biela", name: "BIELA", category: "BEBIDAS", price: 2, pricingMode: "fixed" },
+  { id: "bebida-club-verde", name: "CLUB VERDE", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
+  { id: "bebida-club-verde-personal", name: "CLUB VERDE PERSONAL", category: "BEBIDAS", price: 2, pricingMode: "fixed" },
+  { id: "bebida-stella-artois-personal", name: "STELLA ARTOIS PERSONAL", category: "BEBIDAS", price: 2.75, pricingMode: "fixed" },
+  { id: "bebida-amstel-personal", name: "AMSTEL PERSONAL", category: "BEBIDAS", price: 2, pricingMode: "fixed" },
+  { id: "bebida-heineken-personal", name: "HEINEKEN PERSONAL", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
+  { id: "bebida-corona-personal", name: "CORONA PERSONAL", category: "BEBIDAS", price: 2.5, pricingMode: "fixed" },
+  { id: "bebida-whisky-passport", name: "WHISKY PASSPORT", category: "BEBIDAS", price: 22, pricingMode: "fixed" },
+  { id: "bebida-whisky-something", name: "WHISKY SOMETHING", category: "BEBIDAS", price: 30, pricingMode: "fixed" },
+  { id: "bebida-whisky-black-white", name: "WHISKY BLACK AND WHITE", category: "BEBIDAS", price: 23, pricingMode: "fixed" },
+  { id: "bebida-vino", name: "VINO", category: "BEBIDAS", price: 7, pricingMode: "fixed" },
+  { id: "bebida-jarra-jugo", name: "JARRA DE JUGO", category: "BEBIDAS", price: 4, pricingMode: "fixed" },
+  { id: "bebida-jugo-vaso", name: "JUGO EN VASO", category: "BEBIDAS", price: 1, pricingMode: "fixed" },
+  { id: "bebida-cola-personal", name: "COLA PERSONAL", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
+  { id: "bebida-guiti-personal", name: "GUITI PERSONAL", category: "BEBIDAS", price: 1, pricingMode: "fixed" },
+  { id: "bebida-guiti-sabores", name: "GUITI DE SABORES", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
+  { id: "bebida-gatore-500", name: "GATORE 500 ML", category: "BEBIDAS", price: 1, pricingMode: "fixed" },
+  { id: "bebida-deli", name: "DELI", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
+  { id: "bebida-fuzetea", name: "FUZETEA", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
+  { id: "bebida-agua-pequena", name: "AGUA PEQUENA", category: "BEBIDAS", price: 0.75, pricingMode: "fixed" },
+  { id: "bebida-agua-dasani-litro", name: "AGUA DE LITRO DASANI", category: "BEBIDAS", price: 1.25, pricingMode: "fixed" },
+  { id: "bebida-agua-pure-litro", name: "AGUA DE LITRO PURE", category: "BEBIDAS", price: 1, pricingMode: "fixed" },
 
-  {
-    id: "bebida-agua",
-    name: "AGUA NATURAL",
-    category: "BEBIDAS",
-    price: 0.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-jugo-frozen",
-    name: "JUGO FROZEN",
-    category: "BEBIDAS",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-gaseosa-personal",
-    name: "GASEOSA PERSONAL",
-    category: "BEBIDAS",
-    price: 0.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-fuze-te",
-    name: "FUZE TE",
-    category: "BEBIDAS",
-    price: 0.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-del-valle",
-    name: "DEL VALLE",
-    category: "BEBIDAS",
-    price: 0.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-gaseosa-1l",
-    name: "GASEOSA DE 1L",
-    category: "BEBIDAS",
-    price: 1.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-cerveza-sol",
-    name: "CERVEZA SOL",
-    category: "BEBIDAS",
-    price: 2.25,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-cerveza-club",
-    name: "CERVEZA CLUB",
-    category: "BEBIDAS",
-    price: 2.25,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-solveza",
-    name: "SOLVEZA",
-    category: "BEBIDAS",
-    price: 2.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-jarra-sangria",
-    name: "JARRA DE SANGRIA",
-    category: "BEBIDAS",
-    price: 10.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "bebida-cafe",
-    name: "CAFE",
-    category: "BEBIDAS",
-    price: 0.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "postres-porcion",
-    name: "POSTRES",
-    category: "BEBIDAS",
-    price: 1.5,
-    pricingMode: "fixed",
-  },
-
-  {
-    id: "extra-chicloso",
-    name: "PORCION EXTRA CHICLOSO",
-    category: "PORCIONES EXTRA",
-    price: 2.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-moro",
-    name: "PORCION DE MORO",
-    category: "PORCIONES EXTRA",
-    price: 2.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-moroclo",
-    name: "PORCION DE MOROCLO",
-    category: "PORCIONES EXTRA",
-    price: 2.25,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-choclo",
-    name: "PORCION DE CHOCLO",
-    category: "PORCIONES EXTRA",
-    price: 2.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-pan",
-    name: "PORCION DE PAN",
-    category: "PORCIONES EXTRA",
-    price: 0.75,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-ensalada",
-    name: "PORCION DE ENSALADA",
-    category: "PORCIONES EXTRA",
-    price: 0.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-papa",
-    name: "PORCION DE PAPA",
-    category: "PORCIONES EXTRA",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-pina",
-    name: "PORCION DE PINA",
-    category: "PORCIONES EXTRA",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-c-parri",
-    name: "PORCION DE C. PARRI",
-    category: "PORCIONES EXTRA",
-    price: 1.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-c-f-hierb",
-    name: "PORCION DE C. F. HIERB",
-    category: "PORCIONES EXTRA",
-    price: 1.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-cerdo",
-    name: "PORCION DE CERDO",
-    category: "PORCIONES EXTRA",
-    price: 2.25,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-costilla",
-    name: "PORCION DE COSTILLA",
-    category: "PORCIONES EXTRA",
-    price: 2.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-longaniza",
-    name: "PORCION DE LONGANIZA",
-    category: "PORCIONES EXTRA",
-    price: 1.25,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-papas-fritas",
-    name: "PORCION DE PAPAS FRITAS",
-    category: "PORCIONES EXTRA",
-    price: 2.5,
-    pricingMode: "fixed",
-  },
-  {
-    id: "extra-patacones",
-    name: "PORCION DE PATACONES",
-    category: "PORCIONES EXTRA",
-    price: 2.0,
-    pricingMode: "fixed",
-  },
-
-  {
-    id: "entrada-salchipapa",
-    name: "SALCHIPAPA",
-    category: "ENTRADAS Y ACOMPAÑANTES",
-    price: 3.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "entrada-patacones-chicle",
-    name: "PATACONES CON CHICLE",
-    category: "ENTRADAS Y ACOMPAÑANTES",
-    price: 3.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "entrada-papas-cheddar",
-    name: "PAPAS CON CHEDDAR",
-    category: "ENTRADAS Y ACOMPAÑANTES",
-    price: 3.0,
-    pricingMode: "fixed",
-  },
-  {
-    id: "entrada-maduro-chicle",
-    name: "MADURO CON CHICLE",
-    category: "ENTRADAS Y ACOMPAÑANTES",
-    price: 3.0,
-    pricingMode: "fixed",
-  },
+  { id: "descorche-whisky", name: "DESCORCHE WHISKY", category: "DESCORCHE", price: 5, pricingMode: "fixed" },
+  { id: "descorche-vino", name: "DESCORCHE VINO", category: "DESCORCHE", price: 3, pricingMode: "fixed" },
 ];
 
 /** @deprecated Usa getDefaultMenuForBranch(branchSiteId) */
 export const DEFAULT_MENU = DEFAULT_MENU_CHONE;
 
-const PORTOVIEJO_PRICE_OVERRIDES = {
-  "picaditas-probar": 3.0,
-  "picaditas-picar": 4.0,
-  "picaditas-gozar": 6.0,
-  "picaditas-familiar": 11.0,
-  "picaditas-fritas": 1.5,
-  "picaditas-patacones": 1.5,
-  "fuerte-bestia": 23.0,
-  "bebida-agua": 0.75,
-  "bebida-jugo-frozen": 1.5,
-  "bebida-gaseosa-personal": 1.0,
-  "bebida-fuze-te": 1.0,
-  "postres-porcion": 2.25,
-  "fuerte-taco-taco": 3.0,
-  "fuerte-costillitas": 6.0,
-  "fuerte-come-solo": 5.0,
-  "fuerte-come-bien": 6.0,
-  "extra-chicloso": 3.0,
-  "extra-moro": 2.5,
-  "extra-moroclo": 1.75,
-  "extra-choclo": 2.5,
-  "extra-pan": 1.0,
-  "extra-ensalada": 1.0,
-  "extra-papa": 1.5,
-  "extra-pina": 1.5,
-  "extra-c-parri": 1.5,
-  "extra-longaniza": 2.0,
-  "extra-c-f-hierb": 2.0,
-  "extra-cerdo": 2.5,
-  "extra-costilla": 3.0,
-  "extra-papas-fritas": 3.0,
-  "extra-patacones": 2.5,
-  "entrada-salchipapa": 3.5,
-  "entrada-patacones-chicle": 3.5,
-  "entrada-papas-cheddar": 3.5,
-  "entrada-maduro-chicle": 3.5,
-  "corte-mix-parrillero-uno": 12.0,
-  "corte-mix-parrillero-dos": 18.0,
-};
-
-const PORTOVIEJO_EXCLUDED_ITEM_IDS = ["corte-ribeye"];
-
-export const DEFAULT_MENU_PORTOVIEJO = DEFAULT_MENU_CHONE.filter(
-  (item) => !PORTOVIEJO_EXCLUDED_ITEM_IDS.includes(item.id),
-).map((item) => ({
-  ...item,
-  price: Object.hasOwn(PORTOVIEJO_PRICE_OVERRIDES, item.id)
-    ? PORTOVIEJO_PRICE_OVERRIDES[item.id]
-    : item.price,
-}));
+export const DEFAULT_MENU_PORTOVIEJO = DEFAULT_MENU_CHONE;
 
 export function isValidBranchSiteId(branchSiteId) {
   return BRANCH_SITE_IDS.includes(`${branchSiteId ?? ""}`.trim());
 }
 
-export function getDefaultMenuForBranch(branchSiteId) {
-  return branchSiteId === "portoviejo"
-    ? DEFAULT_MENU_PORTOVIEJO
-    : DEFAULT_MENU_CHONE;
+export function getDefaultMenuForBranch(_branchSiteId) {
+  return DEFAULT_MENU_CHONE;
 }
 
-export function getMenuVersionForBranch(branchSiteId) {
-  return branchSiteId === "portoviejo"
-    ? MENU_VERSION_PORTOVIEJO
-    : MENU_VERSION_CHONE;
+export function getMenuVersionForBranch(_branchSiteId) {
+  return DEFAULT_MENU_VERSION;
 }
 
 export function getMenuVersionKey(branchSiteId) {
@@ -561,9 +182,7 @@ export function getMenuVersionKey(branchSiteId) {
 }
 
 export function getBranchMenuLabel(branchSiteId) {
-  if (branchSiteId === "portoviejo") return "Quinta Scarlet Portoviejo";
-  if (branchSiteId === "chone") return "Quinta Scarlet Chone";
-  return "Sin sede";
+  return "Quinta Scarleth";
 }
 
 function roundMoney(value) {
@@ -713,6 +332,9 @@ export function normalizeOrderExpenses(expenses) {
       const isContainer =
         kind === "container" ||
         descriptionLower === CONTAINER_EXPENSE_DESCRIPTION.toLowerCase();
+      const isEntrada =
+        kind === "entrada" ||
+        descriptionLower === ENTRADA_EXPENSE_DESCRIPTION.toLowerCase();
 
       if (isContainer) {
         const quantity = normalizeContainerQuantity(expense?.quantity);
@@ -727,6 +349,25 @@ export function normalizeOrderExpenses(expenses) {
           quantity,
           unitPrice,
           kind: "container",
+          createdAt: expense?.createdAt ?? expense?.created_at ?? null,
+          updatedAt: expense?.updatedAt ?? expense?.updated_at ?? null,
+        };
+      }
+
+      if (isEntrada) {
+        const quantity = normalizeEntradaQuantity(expense?.quantity);
+        if (quantity <= 0) return null;
+        const unitPrice = hasProvidedMoney(expense?.unitPrice)
+          ? roundMoney(expense.unitPrice)
+          : ENTRADA_EXPENSE_AMOUNT;
+
+        return {
+          id: `${expense?.id ?? ""}`.trim() || null,
+          description: ENTRADA_EXPENSE_DESCRIPTION,
+          amount: roundMoney(quantity * unitPrice),
+          quantity,
+          unitPrice,
+          kind: "entrada",
           createdAt: expense?.createdAt ?? expense?.created_at ?? null,
           updatedAt: expense?.updatedAt ?? expense?.updated_at ?? null,
         };
@@ -747,7 +388,7 @@ export function normalizeOrderExpenses(expenses) {
         updatedAt: expense?.updatedAt ?? expense?.updated_at ?? null,
       };
     })
-    .filter((expense) => expense.description && expense.amount > 0);
+    .filter((expense) => expense && expense.description && expense.amount > 0);
 }
 
 export function isContainerExpense(expense) {
@@ -762,6 +403,20 @@ export function isContainerExpense(expense) {
     .toLowerCase();
 
   return description === CONTAINER_EXPENSE_DESCRIPTION.toLowerCase();
+}
+
+export function isEntradaExpense(expense) {
+  if (!expense) return false;
+
+  if (`${expense.kind ?? ""}`.trim().toLowerCase() === "entrada") {
+    return true;
+  }
+
+  const description = `${expense.description ?? expense.name ?? ""}`
+    .trim()
+    .toLowerCase();
+
+  return description === ENTRADA_EXPENSE_DESCRIPTION.toLowerCase();
 }
 
 export function calculateExpensesTotal(expenses = []) {

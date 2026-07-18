@@ -1,6 +1,6 @@
 export const PUBLIC_SITES = [
-  { id: "portoviejo", name: "Quinta Scarlet Portoviejo", shortName: "Portoviejo" },
-  { id: "chone", name: "Quinta Scarlet Chone", shortName: "Chone" },
+  { id: "portoviejo", name: "Quinta Scarleth", shortName: "Quinta" },
+  { id: "chone", name: "Quinta Scarleth", shortName: "Quinta" },
 ];
 
 export const PUBLIC_DASHBOARD_URL = "https://jhostinsantana.github.io/Quinta-Scarlet/";

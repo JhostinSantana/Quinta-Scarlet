@@ -152,7 +152,7 @@ function isWeightedMenuItem(item) {
 }
 
 export default function App() {
-  const [restaurantName, setRestaurantName] = useState('Quinta Scarlet');
+  const [restaurantName, setRestaurantName] = useState('Quinta Scarleth');
   const [menu, setMenu] = useState([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
