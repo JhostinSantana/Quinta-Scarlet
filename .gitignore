@@ -1,9 +1,11 @@
 node_modules/
 **/node_modules/
 
-# SQLite (archivos temporales / WAL)
+# SQLite y respaldos locales (no subir datos de producción)
+*.sqlite
 *.sqlite-shm
 *.sqlite-wal
+apps/server/data/backups/
 
 # Entorno
 .env
